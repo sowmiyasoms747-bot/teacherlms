@@ -7,11 +7,11 @@ beforeAll(() => { globalThis.DOMParser = new JSDOM().window.DOMParser })
 const zip = async (entries: Record<string, string>, name = 'pkg.zip', deflate = false) => new File([await makeZip(entries, deflate)], name)
 
 describe('SCORM upload rules (TCH-02)', () => {
-  it('matches the Admin rules: SCORM 1.2 / 2004, .zip, 500 MB', () => {
+  it('allows SCORM 1.2 / 2004 .zip packages up to 1 GB', () => {
     expect(SCORM_RULES.versions).toEqual(['SCORM 1.2', 'SCORM 2004'])
     expect(SCORM_RULES.extensions).toEqual(['.zip'])
-    expect(SCORM_RULES.maxBytes).toBe(500 * 1024 * 1024)
-    expect(fileSize(SCORM_RULES.maxBytes)).toBe('500 MB')
+    expect(SCORM_RULES.maxBytes).toBe(1024 * 1024 * 1024)
+    expect(fileSize(SCORM_RULES.maxBytes)).toBe('1 GB')
   })
 })
 

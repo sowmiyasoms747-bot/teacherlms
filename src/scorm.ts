@@ -1,6 +1,6 @@
 /** SCORM package rules and validation.
  *
- *  SCORM_RULES mirrors the Admin Portal's shared SCORM upload rules (SCORM 1.2 / 2004, .zip, 500 MB).
+ *  SCORM_RULES mirrors the Admin Portal's SCORM upload rules (SCORM 1.2 / 2004, .zip), with the Teacher size limit raised to 1 GB.
  *  When an LMS API is configured (VITE_LMS_API_URL), `loadScormRules` replaces these with the
  *  server's effective values, so the form shows and enforces whatever the backend enforces.
  *  Without an API this module is the only source, and the same object drives both the text beside
@@ -8,7 +8,7 @@
 export type ScormVersion = 'SCORM 1.2' | 'SCORM 2004'
 export type ScormRules = { versions: ScormVersion[]; extensions: string[]; maxBytes: number; source: 'server' | 'built-in' }
 
-export const SCORM_RULES: ScormRules = { versions: ['SCORM 1.2', 'SCORM 2004'], extensions: ['.zip'], maxBytes: 500 * 1024 * 1024, source: 'built-in' }
+export const SCORM_RULES: ScormRules = { versions: ['SCORM 1.2', 'SCORM 2004'], extensions: ['.zip'], maxBytes: 1024 * 1024 * 1024, source: 'built-in' }
 
 export type ScormFailure = 'oversize' | 'wrong-type' | 'unreadable' | 'no-manifest' | 'nested-manifest' | 'invalid-manifest' | 'unsupported-version' | 'missing-launch'
 export type ScormCheck =

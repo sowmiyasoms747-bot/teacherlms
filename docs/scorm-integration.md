@@ -18,9 +18,9 @@ Both must be set for preview to launch.
 ### `GET /teacher/scorm/rules`
 Returns the **effective** upload rules, the same ones the Admin Portal and the upload service enforce:
 ```json
-{ "versions": ["SCORM 1.2", "SCORM 2004"], "extensions": [".zip"], "maxBytes": 524288000 }
+{ "versions": ["SCORM 1.2", "SCORM 2004"], "extensions": [".zip"], "maxBytes": 1073741824 }
 ```
-If this fails, the form falls back to `SCORM_RULES` in `src/scorm.ts` (1.2 / 2004, .zip, 500 MB, from the Admin audit). **The 500 MB figure has not been checked against the real backend limit.** Confirm it, or serve this endpoint, before release.
+If this fails, the form falls back to `SCORM_RULES` in `src/scorm.ts` (1.2 / 2004, .zip, 1 GB). The Teacher limit was raised from the Admin audit value of 500 MB to 1 GB on request. **The upload service and any proxy in front of it must accept 1 GB bodies**, or teachers will see the form accept files the server then rejects.
 
 ### `POST /teacher/content/{materialId}/preview-attempts`
 Body: `{ "mode": "staff-preview" }`. The server must:
